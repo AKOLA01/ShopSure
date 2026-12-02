@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ShopSure – E-commerce QA & Test Automation
 
 ![Playwright](https://img.shields.io/badge/Playwright-JavaScript-2EAD33?logo=playwright&logoColor=white)
@@ -103,8 +104,9 @@ Reports are written to `Automation/reports/` (HTML, JUnit XML, JSON). Failed tes
 | [QA Summary](Final-Report/QA_Summary.md) | Final report template |
 
 ## Author
+## Author
 
-**Aryan Bose** · [Portfolio](https://aryan-bose-portfolio.vercel.app/) · [GitHub](https://github.com/AryanB710) · [LinkedIn](https://www.linkedin.com/in/aryan-bose-b73960227/)
+**Abdullah Kola** · [GitHub](https://github.com/AKOLA01)
 
 *automationexercise.com is a public practice site provided for QA learning. This project is not affiliated with it.*
 ## Test Execution Results
@@ -123,3 +125,7 @@ The ShopSure automated regression suite was executed using Playwright across Chr
 
 ![Final Playwright Test Execution](./Screenshots/Passed/Playwright_Regression_179_Passed.png)
 **Final Status:** All 179 automated tests passed during the final single-worker regression execution.
+=======
+# ShopSure
+E-commerce Application QA &amp; Test Automation using Playwright and JavaScript
+>>>>>>> b936e3ffeedd4d87ec80a14df2a17bce364a36bf
