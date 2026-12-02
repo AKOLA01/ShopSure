@@ -1,0 +1,35 @@
+# Node
+node_modules/
+npm-debug.log*
+
+# Playwright output
+Automation/test-results/
+Automation/reports/
+Automation/playwright-report/
+Automation/blob-report/
+Automation/playwright/.cache/
+
+# Keep the evidence folders, but not every local run's screenshots.
+# Commit selected evidence deliberately with: git add -f Screenshots/Failed/<file>.png
+Screenshots/Passed/*/
+Screenshots/Failed/*/
+
+# Env / OS / editor
+.env
+.DS_Store
+Thumbs.db
+.vscode/
+~$*.xlsx
+# Test artifacts
+playwright-report/
+blob-report/
+test-results/
+*.log
+
+# Secrets
+.env.*
+!.env.example
+
+# Python cache (if applicable)
+__pycache__/
+*.pyc

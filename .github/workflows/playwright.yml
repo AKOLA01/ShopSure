@@ -1,0 +1,74 @@
+name: ShopSure Playwright Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '30 2 * * *' # nightly regression, 08:00 IST
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: 'Which suite to run'
+        type: choice
+        options: [regression, smoke, cross-browser]
+        default: regression
+
+defaults:
+  run:
+    working-directory: Automation
+
+jobs:
+  regression:
+    name: Chromium + API (${{ github.event.inputs.suite || 'regression' }})
+    if: github.event.inputs.suite != 'cross-browser'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # Commit Automation/package-lock.json after your first `npm install`
+      # so CI uses `npm ci` (reproducible installs).
+      - run: npm ci || npm install
+      - run: npx playwright install --with-deps chromium
+      - name: Run tests
+        run: |
+          if [ "${{ github.event.inputs.suite }}" = "smoke" ]; then npm run test:smoke; else npm test; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: report-chromium-api
+          path: |
+            Automation/reports/
+            Automation/test-results/
+            Screenshots/Failed/
+          retention-days: 14
+
+  cross-browser:
+    name: Chrome / Edge / Mobile
+    if: github.event_name == 'schedule' || github.event.inputs.suite == 'cross-browser'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [chrome, edge, mobile-chrome]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci || npm install
+      - run: npx playwright install --with-deps chromium chrome msedge
+      - run: npx playwright test --project=${{ matrix.project }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: report-${{ matrix.project }}
+          path: |
+            Automation/reports/
+            Screenshots/Failed/
+          retention-days: 14

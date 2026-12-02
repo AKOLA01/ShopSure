@@ -1,0 +1,84 @@
+{
+  "products": {
+    "blueTop": {
+      "id": 1,
+      "name": "Blue Top",
+      "price": 500,
+      "category": "Women > Tops",
+      "availability": "In Stock",
+      "condition": "New",
+      "brand": "Polo"
+    },
+    "menTshirt": {
+      "id": 2,
+      "name": "Men Tshirt",
+      "price": 400,
+      "category": "Men > Tshirts",
+      "availability": "In Stock",
+      "condition": "New",
+      "brand": "H&M"
+    },
+    "sleevelessDress": {
+      "id": 3,
+      "name": "Sleeveless Dress",
+      "price": 1000,
+      "category": "Women > Dress",
+      "availability": "In Stock",
+      "condition": "New",
+      "brand": "Madame"
+    }
+  },
+  "search": {
+    "existing": ["Blue Top", "Men Tshirt", "Sleeveless Dress"],
+    "partial": "Top",
+    "nonExisting": "zzqx-no-such-product-404",
+    "specialCharacters": "<script>alert(1)</script>"
+  },
+  "categories": {
+    "womenDress": {
+      "parent": "Women",
+      "child": "Dress",
+      "heading": "Women - Dress Products"
+    },
+    "menJeans": {
+      "parent": "Men",
+      "child": "Jeans",
+      "heading": "Men - Jeans Products"
+    }
+  },
+  "quantities": {
+    "boundary": [1, 2, 10, 99]
+  },
+  "login": {
+    "wrongPassword": "Wrong-Password-123",
+    "unregisteredEmail": "nobody.registered.shopsure@example.com"
+  },
+  "invalidEmails": ["plainaddress", "missing-at.example.com", "user@", "@example.com", "user@@example.com"],
+  "contact": {
+    "valid": {
+      "name": "ShopSure Tester",
+      "email": "shopsure.contact@example.com",
+      "subject": "QA test - please ignore",
+      "message": "Automated test message from the ShopSure QA project."
+    }
+  },
+  "payment": {
+    "_note": "Dummy, non-functional card data. The AUT has no real payment gateway (PRD 7.2).",
+    "nameOnCard": "Test User",
+    "cardNumber": "4111111111111111",
+    "cvc": "123",
+    "expiryMonth": "12",
+    "expiryYear": "2030"
+  },
+  "messages": {
+    "loginError": "Your email or password is incorrect!",
+    "emailExists": "Email Address already exist!",
+    "accountCreated": "Account Created!",
+    "accountDeleted": "Account Deleted!",
+    "orderPlaced": "Order Placed!",
+    "orderConfirmed": "Congratulations! Your order has been confirmed!",
+    "contactSuccess": "Success! Your details have been submitted successfully.",
+    "emptyCart": "Cart is empty!",
+    "checkoutLoginPrompt": "Register / Login account to proceed on checkout."
+  }
+}
