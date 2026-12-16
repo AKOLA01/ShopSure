@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # ShopSure – E-commerce QA & Test Automation
 
 ![Playwright](https://img.shields.io/badge/Playwright-JavaScript-2EAD33?logo=playwright&logoColor=white)
@@ -8,7 +7,7 @@
 
 An end-to-end QA project on a live e-commerce site, [automationexercise.com](https://automationexercise.com). It includes the test plan, 75 designed test cases, manual execution tracking, defect logging, and a Playwright suite (UI + API) built on the Page Object Model and run in CI.
 
-> **Status:** test design and automation framework are complete. Manual execution, defect logging and the final report are the next phase. Results will be published here once they exist (see [QA_Summary.md](Final-Report/QA_Summary.md)).
+> **Status:** The repository contains the test design, Playwright automation framework, manual execution workbook, defect log and a recorded regression result below. Re-run the suite in the current environment before treating the historical result as a fresh verification.
 
 ---
 
@@ -104,7 +103,6 @@ Reports are written to `Automation/reports/` (HTML, JUnit XML, JSON). Failed tes
 | [QA Summary](Final-Report/QA_Summary.md) | Final report template |
 
 ## Author
-## Author
 
 **Abdullah Kola** · [GitHub](https://github.com/AKOLA01)
 
@@ -125,7 +123,3 @@ The ShopSure automated regression suite was executed using Playwright across Chr
 
 ![Final Playwright Test Execution](./Screenshots/Passed/Playwright_Regression_179_Passed.png)
 **Final Status:** All 179 automated tests passed during the final single-worker regression execution.
-=======
-# ShopSure
-E-commerce Application QA &amp; Test Automation using Playwright and JavaScript
->>>>>>> b936e3ffeedd4d87ec80a14df2a17bce364a36bf
