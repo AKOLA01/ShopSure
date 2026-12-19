@@ -30,9 +30,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      # Commit Automation/package-lock.json after your first `npm install`
-      # so CI uses `npm ci` (reproducible installs).
-      - run: npm ci || npm install
+      # Use the committed lockfile so CI installs the reviewed dependency tree.
+      - run: npm ci
+      - name: Run utility unit tests
+        run: npm run test:unit
       - run: npx playwright install --with-deps chromium
       - name: Run tests
         run: |
@@ -61,7 +62,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm ci || npm install
+      - run: npm ci
       - run: npx playwright install --with-deps chromium chrome msedge
       - run: npx playwright test --project=${{ matrix.project }}
       - uses: actions/upload-artifact@v4
