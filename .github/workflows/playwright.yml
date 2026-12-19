@@ -20,6 +20,17 @@ defaults:
     working-directory: Automation
 
 jobs:
+  unit-tests:
+    name: Node utility unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npm run test:unit
+
   regression:
     name: Chromium + API (${{ github.event.inputs.suite || 'regression' }})
     if: github.event.inputs.suite != 'cross-browser'
@@ -32,8 +43,6 @@ jobs:
           node-version: 20
       # Use the committed lockfile so CI installs the reviewed dependency tree.
       - run: npm ci
-      - name: Run utility unit tests
-        run: npm run test:unit
       - run: npx playwright install --with-deps chromium
       - name: Run tests
         run: |
