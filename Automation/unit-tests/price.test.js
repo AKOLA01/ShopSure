@@ -13,6 +13,10 @@ test('parsePrice rejects missing and non-numeric values', () => {
   assert.throws(() => parsePrice('price unavailable'), (error) => error.message.includes('no number found'));
 });
 
+test('parsePrice preserves a negative adjustment sign', () => {
+  assert.equal(parsePrice('Rs. -125.50'), -125.5);
+});
+
 test('formatPrice prefixes the rupee label', () => {
   assert.equal(formatPrice(1250), 'Rs. 1250');
 });

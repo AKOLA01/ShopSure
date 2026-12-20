@@ -5,7 +5,7 @@
 
 function parsePrice(text) {
   if (text == null) throw new Error('parsePrice: received null/undefined');
-  const match = String(text).replace(/,/g, '').match(/(\d+(?:\.\d+)?)/);
+  const match = String(text).replace(/,/g, '').match(/(-?\d+(?:\.\d+)?)/);
   if (!match) throw new Error(`parsePrice: no number found in "${text}"`);
   return Number(match[1]);
 }
