@@ -20,3 +20,13 @@ test('parsePrice preserves a negative adjustment sign', () => {
 test('formatPrice prefixes the rupee label', () => {
   assert.equal(formatPrice(1250), 'Rs. 1250');
 });
+
+test('parsePrice rejects numeric values outside the finite range', () => {
+  assert.throws(() => parsePrice('Rs. ' + '9'.repeat(400)), /finite amount/);
+});
+
+test('formatPrice rejects non-numeric and non-finite amounts', () => {
+  for (const value of [NaN, Infinity, -Infinity, '1250', null]) {
+    assert.throws(() => formatPrice(value), TypeError);
+  }
+});
